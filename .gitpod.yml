@@ -1,0 +1,17 @@
+image: gitpod/workspace-full:latest
+
+tasks:
+  - init: |
+      corepack enable
+      if (Get-Command pnpm -ErrorAction SilentlyContinue) { pnpm install } else { npm install --legacy-peer-deps }
+    command: |
+      corepack enable
+      if (Get-Command pnpm -ErrorAction SilentlyContinue) { pnpm dev } else { npm run dev }
+
+ports:
+  - port: 5173
+    onOpen: open-preview
+
+vscode:
+  extensions:
+    - esbenp.prettier-vscode

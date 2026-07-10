@@ -1,0 +1,17 @@
+{
+  "integration": "speckit",
+  "version": "0.12.5.dev0",
+  "installed_at": "2026-07-03T21:34:23.385390+00:00",
+  "files": {
+    ".specify/scripts/powershell/check-prerequisites.ps1": "d30f539e6cfd039a5b49a1f695b7b67bf025baed660f93c8bd1f992d95c0302a",
+    ".specify/scripts/powershell/common.ps1": "86f65edc72ea54441ef9e6fee0aa455f2ff979c5adfa7ed57997c7f7706e3b44",
+    ".specify/scripts/powershell/create-new-feature.ps1": "27344695796511963d512dad88271f6120000f0a2c01eef177aa64f39ca5364c",
+    ".specify/scripts/powershell/setup-plan.ps1": "6dfcd647379f512e603d51d467582620b9f67b0919af5f34282ed16a1cf4577e",
+    ".specify/scripts/powershell/setup-tasks.ps1": "ef0660a42ffb2cdd23171852d1bf2e2979ac5c52dcd36e2ade350f9a03281ef4",
+    ".specify/templates/checklist-template.md": "bd5b1c5ad3f31d6b185790d7ec001d083e1c51b04f5b6be0d5ba945e8ebafb00",
+    ".specify/templates/constitution-template.md": "1a96ace027b111c435a6288f3eacfd4d417af5c989771933df07f335e2fb740a",
+    ".specify/templates/plan-template.md": "857d5c0adbe675d20428cb9f1b5ff472c7222e7a632aee5abd3c826f727dc051",
+    ".specify/templates/spec-template.md": "f1cdebe584e9c6cfde51ccacca43b50ed18dce1aae2ef96af7139d88c66e4a39",
+    ".specify/templates/tasks-template.md": "d9a93f62e71fea0ad2095014acec758c440d44a4b97c845490c21b2c09319a93"
+  }
+}
