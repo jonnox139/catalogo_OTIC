@@ -1,0 +1,277 @@
+{
+  "nextId": 46,
+  "negocioSistema": [
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\"SI134;Herramienta de Acci�n climatica;1.0;HAC;;Herramienta de Acci�n climatica;MISIONAL;DESARROLLO INTERNO IN HOUSE;DIRECCI�N DEL CAMBIO CLIMATICO Y GESTI�N DEL RIESGO;VICKY GUERRERO;EDUARDO(INFRAESTRUCTURA);N/a;ACTIVO;CARLOS CENTENO;;PROPIEDAD DE LA ENTIDAD;03/06/2026;MADS_HAC;366;2557;5197552;10701\"}",
+      "id": 2,
+      "createdAt": "2026-07-22T16:46:18.335Z",
+      "updatedAt": "2026-07-22T16:46:18.335Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;LINUX;250 GB;EC2;8727;;N/A;N/A;N/A;N/A;HAC2;prod-alb1;N/A;SI;SI;N/A\"}",
+      "id": 3,
+      "createdAt": "2026-07-22T16:46:18.344Z",
+      "updatedAt": "2026-07-22T16:46:18.344Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;APOYO;;;;;;;;;;;;;;;;;;;APLICACI�N;;;;;PHP;BACKEND;ITIM ENGINEERING SAS;N/A;N/A;N/A;HAC-API.MINAMBIENTE.GOV.CO;N/A;TEST-HAC-API.MINAMBIENTE.GOV.CO;N/A;SOFTWARE CODIGO ABIERTO;N/A;N/A;SIN SOPORTE;SIN SOPORTE;prod-mysql56-rds;MYSQL56;prod-mysql56-rds.cky4coq9vo4z.us-east-1.rds.amazonaws.com;N/A;N/A;N/A;MYSQL;5.7.44-rds.20250508\"}",
+      "id": 4,
+      "createdAt": "2026-07-22T16:46:18.361Z",
+      "updatedAt": "2026-07-22T16:46:18.361Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";PRODUCCI�N;N/A;AWS;us-east-1\"}",
+      "id": 5,
+      "createdAt": "2026-07-22T16:46:18.375Z",
+      "updatedAt": "2026-07-22T16:46:18.375Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;N/A;30 GB;RDS;3306;;;;;;;;;;;\"}",
+      "id": 6,
+      "createdAt": "2026-07-22T16:46:18.387Z",
+      "updatedAt": "2026-07-22T16:46:18.387Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;ESTRATEGICO;;;;;;;;;;;;;;;;;;;CSV;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 7,
+      "createdAt": "2026-07-22T16:46:18.404Z",
+      "updatedAt": "2026-07-22T16:46:18.404Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 8,
+      "createdAt": "2026-07-22T16:46:18.414Z",
+      "updatedAt": "2026-07-22T16:46:18.414Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 9,
+      "createdAt": "2026-07-22T16:46:18.426Z",
+      "updatedAt": "2026-07-22T16:46:18.426Z"
+    }
+  ],
+  "aplicacionesSistema": [
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\"ID_REGISTRO;NOMBRE_SISTEMA_INFORMACION;VERSI�N;SIGLA;FECHA INICIO DE INICIATIVA;DESCRIPCION_FUNCIONAL;CATEGORIA_SISTEMA;TIPO_PROCESO;DEPENDENCIA;ADMINISTRADOR_FUNCIONAL;ADMINISTRADOR_TECNICO;CONTACTO_SOPORTE;ESTADO_SISTEMA;RESPONSABLE_FUNCIONAL;LIDER TECNICO;LICENCIAMIENTO;FECHA_DILIGENCIAMIENTO;NOMBRE_BASE_DATOS;CANTIDAD_TABLAS;CANTIDAD_VARIABLES;CANTIDAD_REGISTROS;TAMANIO_ACTUAL_GB;CRECIMIENTO_MENSUAL_PCT;ENTIDAD_INFORMACION_RECOLECTADA;CLASIFICACIONES_NOMENCLATURAS;DATA_LINEAGE;HERRAMIENTA_ETL_ELT;SLA_DISPONIBILIDAD_PCT;VERSION_SISTEMA;TIPO_DESARROLLO;LENGUAJE_PROGRAMACION;DESCRIPCI�N;NOMBRE_FABRICANTE;SISTEMAS_INTEROPERABILIDAD;INTEGRACIONES_EXTERNAS;APLICACION_ASOCIADA;URL_PRODUCCION;URL_DEV;URL_PRUEBAS;URL_DOCUMENTACION_TECNICA;TIPO_LICENCIAMIENTO;ESTADO_LICENCIAMIENTO;VENCIMIENTO_LICENCIA;PROVEEDOR;VENCIMIENTO_SOPORTE;NOMBRE_SERVIDOR;ID_SERVIDOR (AWS);IPV4_PUBLICA;IPV4_PRIVADA;IPV6_PUBLICA;IPV6_PRIVADA;DBMS;VERSION_DBMS;MODO_DBMS;TIPO_DESPLIEGUE;PROVEEDOR_CLOUD;REGION_NODO_PRINCIPAL;REGION_NODO_DR;AMBIENTE;SISTEMA_OPERATIVO;ALMACENAMIENTO;TIPO_INSTANCIAS;PUERTO_SERVICIO;REPOSITORIO;NOMBRE_CERTIFICADO_SSL;TIPO_CERTIFICADO_SSL;DOMINIO_CERTIFICADO;VENCIMIENTO_CERTIFICADO;GRUPO_DESTINO;BALANCEADOR DE CARGA;SERVICIOS_ADICIONALES_AWS;SITIO_ACCESIBLE;SITIO_CON_ACTIVIDAD;MONITOREO_HERRAMIENTA\"}",
+      "id": 10,
+      "createdAt": "2026-07-22T16:49:34.482Z",
+      "updatedAt": "2026-07-22T16:49:34.482Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\"SI134;Herramienta de Acci�n climatica;1.0;HAC;;Herramienta de Acci�n climatica;MISIONAL;DESARROLLO INTERNO IN HOUSE;DIRECCI�N DEL CAMBIO CLIMATICO Y GESTI�N DEL RIESGO;VICKY GUERRERO;EDUARDO(INFRAESTRUCTURA);N/a;ACTIVO;CARLOS CENTENO;;PROPIEDAD DE LA ENTIDAD;03/06/2026;MADS_HAC;366;2557;5197552;10701\"}",
+      "id": 11,
+      "createdAt": "2026-07-22T16:49:34.503Z",
+      "updatedAt": "2026-07-22T16:49:34.503Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;LINUX;250 GB;EC2;8727;;N/A;N/A;N/A;N/A;HAC2;prod-alb1;N/A;SI;SI;N/A\"}",
+      "id": 12,
+      "createdAt": "2026-07-22T16:49:34.523Z",
+      "updatedAt": "2026-07-22T16:49:34.523Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;APOYO;;;;;;;;;;;;;;;;;;;APLICACI�N;;;;;PHP;BACKEND;ITIM ENGINEERING SAS;N/A;N/A;N/A;HAC-API.MINAMBIENTE.GOV.CO;N/A;TEST-HAC-API.MINAMBIENTE.GOV.CO;N/A;SOFTWARE CODIGO ABIERTO;N/A;N/A;SIN SOPORTE;SIN SOPORTE;prod-mysql56-rds;MYSQL56;prod-mysql56-rds.cky4coq9vo4z.us-east-1.rds.amazonaws.com;N/A;N/A;N/A;MYSQL;5.7.44-rds.20250508\"}",
+      "id": 13,
+      "createdAt": "2026-07-22T16:49:34.537Z",
+      "updatedAt": "2026-07-22T16:49:34.537Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";PRODUCCI�N;N/A;AWS;us-east-1\"}",
+      "id": 14,
+      "createdAt": "2026-07-22T16:49:34.552Z",
+      "updatedAt": "2026-07-22T16:49:34.552Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;N/A;30 GB;RDS;3306;;;;;;;;;;;\"}",
+      "id": 15,
+      "createdAt": "2026-07-22T16:49:34.566Z",
+      "updatedAt": "2026-07-22T16:49:34.566Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;ESTRATEGICO;;;;;;;;;;;;;;;;;;;CSV;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 16,
+      "createdAt": "2026-07-22T16:49:34.580Z",
+      "updatedAt": "2026-07-22T16:49:34.580Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 17,
+      "createdAt": "2026-07-22T16:49:34.588Z",
+      "updatedAt": "2026-07-22T16:49:34.588Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 18,
+      "createdAt": "2026-07-22T16:49:34.599Z",
+      "updatedAt": "2026-07-22T16:49:34.599Z"
+    }
+  ],
+  "infraestructuraServidor": [],
+  "informacionBd": [
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\"ID_REGISTRO;NOMBRE_SISTEMA_INFORMACION;VERSI�N;SIGLA;FECHA INICIO DE INICIATIVA;DESCRIPCION_FUNCIONAL;CATEGORIA_SISTEMA;TIPO_PROCESO;DEPENDENCIA;ADMINISTRADOR_FUNCIONAL;ADMINISTRADOR_TECNICO;CONTACTO_SOPORTE;ESTADO_SISTEMA;RESPONSABLE_FUNCIONAL;LIDER TECNICO;LICENCIAMIENTO;FECHA_DILIGENCIAMIENTO;NOMBRE_BASE_DATOS;CANTIDAD_TABLAS;CANTIDAD_VARIABLES;CANTIDAD_REGISTROS;TAMANIO_ACTUAL_GB;CRECIMIENTO_MENSUAL_PCT;ENTIDAD_INFORMACION_RECOLECTADA;CLASIFICACIONES_NOMENCLATURAS;DATA_LINEAGE;HERRAMIENTA_ETL_ELT;SLA_DISPONIBILIDAD_PCT;VERSION_SISTEMA;TIPO_DESARROLLO;LENGUAJE_PROGRAMACION;DESCRIPCI�N;NOMBRE_FABRICANTE;SISTEMAS_INTEROPERABILIDAD;INTEGRACIONES_EXTERNAS;APLICACION_ASOCIADA;URL_PRODUCCION;URL_DEV;URL_PRUEBAS;URL_DOCUMENTACION_TECNICA;TIPO_LICENCIAMIENTO;ESTADO_LICENCIAMIENTO;VENCIMIENTO_LICENCIA;PROVEEDOR;VENCIMIENTO_SOPORTE;NOMBRE_SERVIDOR;ID_SERVIDOR (AWS);IPV4_PUBLICA;IPV4_PRIVADA;IPV6_PUBLICA;IPV6_PRIVADA;DBMS;VERSION_DBMS;MODO_DBMS;TIPO_DESPLIEGUE;PROVEEDOR_CLOUD;REGION_NODO_PRINCIPAL;REGION_NODO_DR;AMBIENTE;SISTEMA_OPERATIVO;ALMACENAMIENTO;TIPO_INSTANCIAS;PUERTO_SERVICIO;REPOSITORIO;NOMBRE_CERTIFICADO_SSL;TIPO_CERTIFICADO_SSL;DOMINIO_CERTIFICADO;VENCIMIENTO_CERTIFICADO;GRUPO_DESTINO;BALANCEADOR DE CARGA;SERVICIOS_ADICIONALES_AWS;SITIO_ACCESIBLE;SITIO_CON_ACTIVIDAD;MONITOREO_HERRAMIENTA\"}",
+      "id": 19,
+      "createdAt": "2026-07-22T16:50:04.264Z",
+      "updatedAt": "2026-07-22T16:50:04.264Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\"SI134;Herramienta de Acci�n climatica;1.0;HAC;;Herramienta de Acci�n climatica;MISIONAL;DESARROLLO INTERNO IN HOUSE;DIRECCI�N DEL CAMBIO CLIMATICO Y GESTI�N DEL RIESGO;VICKY GUERRERO;EDUARDO(INFRAESTRUCTURA);N/a;ACTIVO;CARLOS CENTENO;;PROPIEDAD DE LA ENTIDAD;03/06/2026;MADS_HAC;366;2557;5197552;10701\"}",
+      "id": 20,
+      "createdAt": "2026-07-22T16:50:04.285Z",
+      "updatedAt": "2026-07-22T16:50:04.285Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;LINUX;250 GB;EC2;8727;;N/A;N/A;N/A;N/A;HAC2;prod-alb1;N/A;SI;SI;N/A\"}",
+      "id": 21,
+      "createdAt": "2026-07-22T16:50:04.302Z",
+      "updatedAt": "2026-07-22T16:50:04.302Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;APOYO;;;;;;;;;;;;;;;;;;;APLICACI�N;;;;;PHP;BACKEND;ITIM ENGINEERING SAS;N/A;N/A;N/A;HAC-API.MINAMBIENTE.GOV.CO;N/A;TEST-HAC-API.MINAMBIENTE.GOV.CO;N/A;SOFTWARE CODIGO ABIERTO;N/A;N/A;SIN SOPORTE;SIN SOPORTE;prod-mysql56-rds;MYSQL56;prod-mysql56-rds.cky4coq9vo4z.us-east-1.rds.amazonaws.com;N/A;N/A;N/A;MYSQL;5.7.44-rds.20250508\"}",
+      "id": 22,
+      "createdAt": "2026-07-22T16:50:04.313Z",
+      "updatedAt": "2026-07-22T16:50:04.313Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";PRODUCCI�N;N/A;AWS;us-east-1\"}",
+      "id": 23,
+      "createdAt": "2026-07-22T16:50:04.320Z",
+      "updatedAt": "2026-07-22T16:50:04.320Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;N/A;30 GB;RDS;3306;;;;;;;;;;;\"}",
+      "id": 24,
+      "createdAt": "2026-07-22T16:50:04.332Z",
+      "updatedAt": "2026-07-22T16:50:04.332Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;ESTRATEGICO;;;;;;;;;;;;;;;;;;;CSV;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 25,
+      "createdAt": "2026-07-22T16:50:04.350Z",
+      "updatedAt": "2026-07-22T16:50:04.350Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 26,
+      "createdAt": "2026-07-22T16:50:04.371Z",
+      "updatedAt": "2026-07-22T16:50:04.371Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 27,
+      "createdAt": "2026-07-22T16:50:04.383Z",
+      "updatedAt": "2026-07-22T16:50:04.383Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\"ID_REGISTRO;NOMBRE_SISTEMA_INFORMACION;VERSI�N;SIGLA;FECHA INICIO DE INICIATIVA;DESCRIPCION_FUNCIONAL;CATEGORIA_SISTEMA;TIPO_PROCESO;DEPENDENCIA;ADMINISTRADOR_FUNCIONAL;ADMINISTRADOR_TECNICO;CONTACTO_SOPORTE;ESTADO_SISTEMA;RESPONSABLE_FUNCIONAL;LIDER TECNICO;LICENCIAMIENTO;FECHA_DILIGENCIAMIENTO;NOMBRE_BASE_DATOS;CANTIDAD_TABLAS;CANTIDAD_VARIABLES;CANTIDAD_REGISTROS;TAMANIO_ACTUAL_GB;CRECIMIENTO_MENSUAL_PCT;ENTIDAD_INFORMACION_RECOLECTADA;CLASIFICACIONES_NOMENCLATURAS;DATA_LINEAGE;HERRAMIENTA_ETL_ELT;SLA_DISPONIBILIDAD_PCT;VERSION_SISTEMA;TIPO_DESARROLLO;LENGUAJE_PROGRAMACION;DESCRIPCI�N;NOMBRE_FABRICANTE;SISTEMAS_INTEROPERABILIDAD;INTEGRACIONES_EXTERNAS;APLICACION_ASOCIADA;URL_PRODUCCION;URL_DEV;URL_PRUEBAS;URL_DOCUMENTACION_TECNICA;TIPO_LICENCIAMIENTO;ESTADO_LICENCIAMIENTO;VENCIMIENTO_LICENCIA;PROVEEDOR;VENCIMIENTO_SOPORTE;NOMBRE_SERVIDOR;ID_SERVIDOR (AWS);IPV4_PUBLICA;IPV4_PRIVADA;IPV6_PUBLICA;IPV6_PRIVADA;DBMS;VERSION_DBMS;MODO_DBMS;TIPO_DESPLIEGUE;PROVEEDOR_CLOUD;REGION_NODO_PRINCIPAL;REGION_NODO_DR;AMBIENTE;SISTEMA_OPERATIVO;ALMACENAMIENTO;TIPO_INSTANCIAS;PUERTO_SERVICIO;REPOSITORIO;NOMBRE_CERTIFICADO_SSL;TIPO_CERTIFICADO_SSL;DOMINIO_CERTIFICADO;VENCIMIENTO_CERTIFICADO;GRUPO_DESTINO;BALANCEADOR DE CARGA;SERVICIOS_ADICIONALES_AWS;SITIO_ACCESIBLE;SITIO_CON_ACTIVIDAD;MONITOREO_HERRAMIENTA\"}",
+      "id": 37,
+      "createdAt": "2026-07-22T16:50:19.918Z",
+      "updatedAt": "2026-07-22T16:50:19.918Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\"SI134;Herramienta de Acci�n climatica;1.0;HAC;;Herramienta de Acci�n climatica;MISIONAL;DESARROLLO INTERNO IN HOUSE;DIRECCI�N DEL CAMBIO CLIMATICO Y GESTI�N DEL RIESGO;VICKY GUERRERO;EDUARDO(INFRAESTRUCTURA);N/a;ACTIVO;CARLOS CENTENO;;PROPIEDAD DE LA ENTIDAD;03/06/2026;MADS_HAC;366;2557;5197552;10701\"}",
+      "id": 38,
+      "createdAt": "2026-07-22T16:50:19.931Z",
+      "updatedAt": "2026-07-22T16:50:19.931Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;LINUX;250 GB;EC2;8727;;N/A;N/A;N/A;N/A;HAC2;prod-alb1;N/A;SI;SI;N/A\"}",
+      "id": 39,
+      "createdAt": "2026-07-22T16:50:19.945Z",
+      "updatedAt": "2026-07-22T16:50:19.945Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;APOYO;;;;;;;;;;;;;;;;;;;APLICACI�N;;;;;PHP;BACKEND;ITIM ENGINEERING SAS;N/A;N/A;N/A;HAC-API.MINAMBIENTE.GOV.CO;N/A;TEST-HAC-API.MINAMBIENTE.GOV.CO;N/A;SOFTWARE CODIGO ABIERTO;N/A;N/A;SIN SOPORTE;SIN SOPORTE;prod-mysql56-rds;MYSQL56;prod-mysql56-rds.cky4coq9vo4z.us-east-1.rds.amazonaws.com;N/A;N/A;N/A;MYSQL;5.7.44-rds.20250508\"}",
+      "id": 40,
+      "createdAt": "2026-07-22T16:50:19.953Z",
+      "updatedAt": "2026-07-22T16:50:19.953Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";PRODUCCI�N;N/A;AWS;us-east-1\"}",
+      "id": 41,
+      "createdAt": "2026-07-22T16:50:19.975Z",
+      "updatedAt": "2026-07-22T16:50:19.975Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;N/A;30 GB;RDS;3306;;;;;;;;;;;\"}",
+      "id": 42,
+      "createdAt": "2026-07-22T16:50:19.985Z",
+      "updatedAt": "2026-07-22T16:50:19.985Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;ESTRATEGICO;;;;;;;;;;;;;;;;;;;CSV;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 43,
+      "createdAt": "2026-07-22T16:50:20.000Z",
+      "updatedAt": "2026-07-22T16:50:20.000Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 44,
+      "createdAt": "2026-07-22T16:50:20.014Z",
+      "updatedAt": "2026-07-22T16:50:20.014Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 45,
+      "createdAt": "2026-07-22T16:50:20.029Z",
+      "updatedAt": "2026-07-22T16:50:20.029Z"
+    }
+  ],
+  "infraRedBalanceo": [
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\"ID_REGISTRO;NOMBRE_SISTEMA_INFORMACION;VERSI�N;SIGLA;FECHA INICIO DE INICIATIVA;DESCRIPCION_FUNCIONAL;CATEGORIA_SISTEMA;TIPO_PROCESO;DEPENDENCIA;ADMINISTRADOR_FUNCIONAL;ADMINISTRADOR_TECNICO;CONTACTO_SOPORTE;ESTADO_SISTEMA;RESPONSABLE_FUNCIONAL;LIDER TECNICO;LICENCIAMIENTO;FECHA_DILIGENCIAMIENTO;NOMBRE_BASE_DATOS;CANTIDAD_TABLAS;CANTIDAD_VARIABLES;CANTIDAD_REGISTROS;TAMANIO_ACTUAL_GB;CRECIMIENTO_MENSUAL_PCT;ENTIDAD_INFORMACION_RECOLECTADA;CLASIFICACIONES_NOMENCLATURAS;DATA_LINEAGE;HERRAMIENTA_ETL_ELT;SLA_DISPONIBILIDAD_PCT;VERSION_SISTEMA;TIPO_DESARROLLO;LENGUAJE_PROGRAMACION;DESCRIPCI�N;NOMBRE_FABRICANTE;SISTEMAS_INTEROPERABILIDAD;INTEGRACIONES_EXTERNAS;APLICACION_ASOCIADA;URL_PRODUCCION;URL_DEV;URL_PRUEBAS;URL_DOCUMENTACION_TECNICA;TIPO_LICENCIAMIENTO;ESTADO_LICENCIAMIENTO;VENCIMIENTO_LICENCIA;PROVEEDOR;VENCIMIENTO_SOPORTE;NOMBRE_SERVIDOR;ID_SERVIDOR (AWS);IPV4_PUBLICA;IPV4_PRIVADA;IPV6_PUBLICA;IPV6_PRIVADA;DBMS;VERSION_DBMS;MODO_DBMS;TIPO_DESPLIEGUE;PROVEEDOR_CLOUD;REGION_NODO_PRINCIPAL;REGION_NODO_DR;AMBIENTE;SISTEMA_OPERATIVO;ALMACENAMIENTO;TIPO_INSTANCIAS;PUERTO_SERVICIO;REPOSITORIO;NOMBRE_CERTIFICADO_SSL;TIPO_CERTIFICADO_SSL;DOMINIO_CERTIFICADO;VENCIMIENTO_CERTIFICADO;GRUPO_DESTINO;BALANCEADOR DE CARGA;SERVICIOS_ADICIONALES_AWS;SITIO_ACCESIBLE;SITIO_CON_ACTIVIDAD;MONITOREO_HERRAMIENTA\"}",
+      "id": 28,
+      "createdAt": "2026-07-22T16:50:09.984Z",
+      "updatedAt": "2026-07-22T16:50:09.984Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\"SI134;Herramienta de Acci�n climatica;1.0;HAC;;Herramienta de Acci�n climatica;MISIONAL;DESARROLLO INTERNO IN HOUSE;DIRECCI�N DEL CAMBIO CLIMATICO Y GESTI�N DEL RIESGO;VICKY GUERRERO;EDUARDO(INFRAESTRUCTURA);N/a;ACTIVO;CARLOS CENTENO;;PROPIEDAD DE LA ENTIDAD;03/06/2026;MADS_HAC;366;2557;5197552;10701\"}",
+      "id": 29,
+      "createdAt": "2026-07-22T16:50:09.998Z",
+      "updatedAt": "2026-07-22T16:50:09.998Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;LINUX;250 GB;EC2;8727;;N/A;N/A;N/A;N/A;HAC2;prod-alb1;N/A;SI;SI;N/A\"}",
+      "id": 30,
+      "createdAt": "2026-07-22T16:50:10.015Z",
+      "updatedAt": "2026-07-22T16:50:10.015Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;APOYO;;;;;;;;;;;;;;;;;;;APLICACI�N;;;;;PHP;BACKEND;ITIM ENGINEERING SAS;N/A;N/A;N/A;HAC-API.MINAMBIENTE.GOV.CO;N/A;TEST-HAC-API.MINAMBIENTE.GOV.CO;N/A;SOFTWARE CODIGO ABIERTO;N/A;N/A;SIN SOPORTE;SIN SOPORTE;prod-mysql56-rds;MYSQL56;prod-mysql56-rds.cky4coq9vo4z.us-east-1.rds.amazonaws.com;N/A;N/A;N/A;MYSQL;5.7.44-rds.20250508\"}",
+      "id": 31,
+      "createdAt": "2026-07-22T16:50:10.030Z",
+      "updatedAt": "2026-07-22T16:50:10.030Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";PRODUCCI�N;N/A;AWS;us-east-1\"}",
+      "id": 32,
+      "createdAt": "2026-07-22T16:50:10.044Z",
+      "updatedAt": "2026-07-22T16:50:10.044Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";us-east-1;PRODUCCI�N;N/A;30 GB;RDS;3306;;;;;;;;;;;\"}",
+      "id": 33,
+      "createdAt": "2026-07-22T16:50:10.052Z",
+      "updatedAt": "2026-07-22T16:50:10.052Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;ESTRATEGICO;;;;;;;;;;;;;;;;;;;CSV;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 34,
+      "createdAt": "2026-07-22T16:50:10.065Z",
+      "updatedAt": "2026-07-22T16:50:10.065Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 35,
+      "createdAt": "2026-07-22T16:50:10.079Z",
+      "updatedAt": "2026-07-22T16:50:10.079Z"
+    },
+    {
+      "extraFields": "{\"DOMINIO: NEGOCIO;;;;;;;;;;;;;;;;;DOMINIO: BASES DE DATOS;;;;;;;;;;;DOMINIO: APLICACIONES;;;;;;;;;;;;;;;;;DOMINIO: INFRAESTRUCTURA;;;;;;;;;;;;;;;;;;;;;;;;;;;;\":\";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\"}",
+      "id": 36,
+      "createdAt": "2026-07-22T16:50:10.088Z",
+      "updatedAt": "2026-07-22T16:50:10.088Z"
+    }
+  ],
+  "seguridadBd": []
+}

@@ -3,9 +3,45 @@ import express from "express";
 import * as db from "../db";
 import { sdk } from "./sdk";
 
+function fixMojibake(text: string): string {
+    return text
+        .replace(/Ã¡/g, "á")
+        .replace(/Ã©/g, "é")
+        .replace(/Ã­/g, "í")
+        .replace(/Ã³/g, "ó")
+        .replace(/Ãº/g, "ú")
+        .replace(/Ã/g, "Á")
+        .replace(/Ã‰/g, "É")
+        .replace(/Ã/g, "Í")
+        .replace(/Ã“/g, "Ó")
+        .replace(/Ãš/g, "Ú")
+        .replace(/Ã±/g, "ñ")
+        .replace(/Ã‘/g, "Ñ")
+        .replace(/Ã¼/g, "ü")
+        .replace(/â€“/g, "-")
+        .replace(/â€œ|â€/g, '"')
+        .replace(/â€˜|â€™/g, "'");
+}
+
+function normalizeHeader(header: string): string {
+    const fixed = fixMojibake(header.trim());
+    return fixed
+        .replace(/\uFEFF/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function detectDelimiter(headerLine: string): "," | ";" {
+    const commaCount = (headerLine.match(/,/g) || []).length;
+    const semicolonCount = (headerLine.match(/;/g) || []).length;
+    return semicolonCount > commaCount ? ";" : ",";
+}
+
 function parseCsv(text: string) {
     const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
     if (lines.length === 0) return [];
+
+    const delimiter = detectDelimiter(lines[0]);
 
     // Simple CSV parser that handles quoted fields
     const parseLine = (line: string) => {
@@ -21,7 +57,7 @@ function parseCsv(text: string) {
                 } else {
                     inQuotes = !inQuotes;
                 }
-            } else if (ch === ',' && !inQuotes) {
+            } else if (ch === delimiter && !inQuotes) {
                 result.push(cur);
                 cur = "";
             } else {
@@ -29,15 +65,15 @@ function parseCsv(text: string) {
             }
         }
         result.push(cur);
-        return result.map((s) => s.trim());
+        return result.map((s) => fixMojibake(s.trim()));
     };
 
-    const headers = parseLine(lines[0]).map((h) => h.trim());
+    const headers = parseLine(lines[0]).map((h) => normalizeHeader(h));
     const rows = lines.slice(1).map((l) => {
         const cols = parseLine(l);
         const obj: Record<string, string> = {};
         for (let i = 0; i < headers.length; i++) {
-            obj[headers[i]] = cols[i] ?? "";
+            obj[headers[i]] = fixMojibake(cols[i] ?? "");
         }
         return obj;
     });
@@ -47,17 +83,70 @@ function parseCsv(text: string) {
 
 type CreateFn = (data: any) => Promise<any>;
 
+type ModuleDefinition = {
+    create: CreateFn;
+    name: string;
+    allowedFields: string[];
+};
+
 const moduleMap: Record<
     string,
-    { create: CreateFn; name: string; allowedFields?: string[] }
+    ModuleDefinition
 > = {
-    negocioSistema: { create: db.createNegocioSistema, name: "negocioSistema" },
-    aplicacionesSistema: { create: db.createAplicacionesSistema, name: "aplicacionesSistema" },
-    infraestructuraServidor: { create: db.createInfraestructuraServidor, name: "infraestructuraServidor" },
-    informacionBd: { create: db.createInformacionBd, name: "informacionBd" },
-    infraRedBalanceo: { create: db.createInfraRedBalanceo, name: "infraRedBalanceo" },
-    seguridadBd: { create: db.createSeguridadBd, name: "seguridadBd" },
+    negocioSistema: {
+        create: db.createNegocioSistema,
+        name: "negocioSistema",
+        allowedFields: ["nombre", "descripcion", "responsable"],
+    },
+    aplicacionesSistema: {
+        create: db.createAplicacionesSistema,
+        name: "aplicacionesSistema",
+        allowedFields: ["nombre", "version", "descripcion", "responsable"],
+    },
+    infraestructuraServidor: {
+        create: db.createInfraestructuraServidor,
+        name: "infraestructuraServidor",
+        allowedFields: ["nombre", "ip", "sistemaOperativo", "descripcion", "responsable"],
+    },
+    informacionBd: {
+        create: db.createInformacionBd,
+        name: "informacionBd",
+        allowedFields: ["nombre", "tipo", "servidor", "descripcion", "responsable"],
+    },
+    infraRedBalanceo: {
+        create: db.createInfraRedBalanceo,
+        name: "infraRedBalanceo",
+        allowedFields: ["nombre", "tipo", "ip", "descripcion", "responsable"],
+    },
+    seguridadBd: {
+        create: db.createSeguridadBd,
+        name: "seguridadBd",
+        allowedFields: ["nombre", "tipo", "descripcion", "responsable"],
+    },
 };
+
+function buildCreatePayload(row: Record<string, string>, allowedFields: string[]) {
+    const allowed = new Set(allowedFields);
+    const payload: Record<string, any> = {};
+    const extraFields: Record<string, string> = {};
+
+    for (const [k, v] of Object.entries(row)) {
+        const value = String(v ?? "").trim();
+        if (!value) continue;
+
+        if (allowed.has(k)) {
+            payload[k] = value;
+        } else {
+            extraFields[k] = value;
+        }
+    }
+
+    if (Object.keys(extraFields).length > 0) {
+        payload.extraFields = JSON.stringify(extraFields);
+    }
+
+    return payload;
+}
 
 export function registerCsvImportRoutes(app: Express) {
     app.post(
@@ -95,13 +184,7 @@ export function registerCsvImportRoutes(app: Express) {
                 for (let idx = 0; idx < rows.length; idx++) {
                     const row = rows[idx];
                     try {
-                        // Only pass keys that are non-empty
-                        const payload: Record<string, any> = {};
-                        for (const [k, v] of Object.entries(row)) {
-                            if (v !== undefined && v !== null && String(v).trim() !== "") {
-                                payload[k] = v;
-                            }
-                        }
+                        const payload = buildCreatePayload(row, mapper.allowedFields);
 
                         // Call the module-specific create function
                         const created = await mapper.create(payload as any);

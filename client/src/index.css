@@ -43,39 +43,39 @@
 }
 
 :root {
-  --background: 210 33% 97%;
-  /* Fondo general: azul muy suave y limpio */
-  --foreground: 215 28% 18%;
-  /* Texto principal: azul grisáceo profundo */
+  --background: 0 0% 99%;
+  /* Fondo general: blanco limpio */
+  --foreground: 0 0% 15%;
+  /* Texto principal: gris oscuro */
 
   --card: 0 0% 100%;
   /* Fondo de tarjetas */
-  --card-foreground: 215 28% 18%;
+  --card-foreground: 0 0% 15%;
   /* Texto de tarjetas */
 
   --popover: 0 0% 100%;
   /* Fondo de popovers */
-  --popover-foreground: 215 28% 18%;
+  --popover-foreground: 0 0% 15%;
   /* Texto de popovers */
 
-  --primary: 211 43% 43%;
-  /* Azul institucional */
+  --primary: 142 71% 45%;
+  /* Verde institucional - Ministerio de Ambiente */
   --primary-foreground: 0 0% 100%;
   /* Texto blanco para botones primarios */
 
-  --secondary: 212 35% 93%;
-  /* Azul grisáceo claro */
-  --secondary-foreground: 215 28% 18%;
+  --secondary: 142 50% 85%;
+  /* Verde suave claro */
+  --secondary-foreground: 142 50% 25%;
   /* Texto para botones secundarios */
 
-  --muted: 210 20% 94%;
+  --muted: 0 0% 94%;
   /* Fondo para elementos silenciados */
-  --muted-foreground: 215 16% 45%;
+  --muted-foreground: 0 0% 45%;
   /* Texto para elementos silenciados */
 
-  --accent: 212 35% 93%;
+  --accent: 142 50% 85%;
   /* Fondo para acentos */
-  --accent-foreground: 215 28% 18%;
+  --accent-foreground: 142 50% 25%;
   /* Texto para acentos */
 
   --destructive: 0 84.2% 60.2%;
@@ -83,85 +83,67 @@
   --destructive-foreground: 0 0% 100%;
   /* Texto blanco para botones destructivos */
 
-  --border: 210 20% 90%;
+  --border: 0 0% 90%;
   /* Bordes de elementos */
-  --input: 210 20% 90%;
+  --input: 0 0% 90%;
   /* Fondo de inputs */
-  --ring: 211 43% 48%;
-  /* Color de anillo de enfoque */
+  --ring: 142 71% 50%;
+  /* Color de anillo de enfoque - verde */
 
   --radius: 0.5rem;
 
-  --sidebar: 215 34% 18%;
-  /* Fondo oscuro para sidebar */
+  --sidebar: 142 60% 35%;
+  /* Verde oscuro para sidebar */
   --sidebar-foreground: 0 0% 100%;
   /* Texto claro para sidebar */
-  --sidebar-primary: 211 48% 48%;
-  /* Azul primario para elementos activos en sidebar */
+  --sidebar-primary: 142 71% 45%;
+  /* Verde primario para elementos activos en sidebar */
   --sidebar-primary-foreground: 0 0% 100%;
   /* Texto blanco para elementos activos en sidebar */
-  /* Paleta principal ajustada: azul institucional y sidebar azul profundo */
-  --primary: 211 43% 43%;
-  /* Azul institucional #3E6792 */
-  --primary-foreground: 0 0% 100%;
-  /* Blanco sobre azul */
-  --secondary: 212 35% 93%;
-  /* Azul grisáceo claro para fondos suaves */
-  --secondary-foreground: 215 30% 24%;
-  --ring: 211 43% 48%;
-  /* Anillo de foco azul */
-
-  --sidebar: 215 72% 15%;
-  /* Azul oscuro (sidebar) */
-  --sidebar-foreground: 210 17% 98%;
-  /* Texto claro en sidebar */
-  --sidebar-primary: 211 48% 48%;
-  /* Azul más brillante para item activo */
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 220 100% 94%;
+  --sidebar-accent: 142 50% 85%;
   /* Fondo de acento para sidebar */
-  --sidebar-accent-foreground: 218 24% 17%;
+  --sidebar-accent-foreground: 142 50% 25%;
   /* Texto de acento para sidebar */
-  --sidebar-border: 215 34% 18%;
+  --sidebar-border: 142 60% 35%;
   /* Borde de sidebar */
-  --sidebar-ring: 211 48% 48%;
+  --sidebar-ring: 142 71% 50%;
   /* Anillo de enfoque de sidebar */
 }
 
 .dark {
-  --background: 215 30% 11%;
+  --background: 142 30% 11%;
   /* Fondo oscuro para modo oscuro */
-  --foreground: 210 17% 98%;
+  --foreground: 0 0% 98%;
   /* Texto claro para modo oscuro */
 
-  --card: 215 30% 14%;
+  --card: 142 30% 14%;
   /* Fondo de tarjetas en modo oscuro */
-  --card-foreground: 210 17% 98%;
+  --card-foreground: 0 0% 98%;
   /* Texto de tarjetas en modo oscuro */
 
-  --popover: 215 30% 14%;
+  --popover: 142 30% 14%;
   /* Fondo de popovers en modo oscuro */
-  --popover-foreground: 210 17% 98%;
+  --popover-foreground: 0 0% 98%;
   /* Texto de popovers en modo oscuro */
 
-  --primary: 211 48% 58%;
-  /* Azul vibrante en modo oscuro */
-  --primary-foreground: 215 30% 11%;
+  --primary: 142 71% 55%;
+  /* Verde vibrante en modo oscuro */
+  --primary-foreground: 142 30% 11%;
   /* Texto oscuro para botones primarios en modo oscuro */
 
-  --secondary: 215 30% 18%;
-  /* Azul oscuro suave en modo oscuro */
-  --secondary-foreground: 210 17% 98%;
+  --secondary: 142 30% 18%;
+  /* Verde oscuro suave en modo oscuro */
+  --secondary-foreground: 0 0% 98%;
   /* Texto claro para botones secundarios en modo oscuro */
 
-  --muted: 215 20% 20%;
+  --muted: 142 20% 20%;
   /* Fondo para elementos silenciados en modo oscuro */
-  --muted-foreground: 217 12% 46%;
+  --muted-foreground: 142 12% 46%;
   /* Texto para elementos silenciados en modo oscuro */
 
-  --accent: 215 20% 20%;
+  --accent: 142 20% 20%;
   /* Fondo para acentos en modo oscuro */
-  --accent-foreground: 210 17% 98%;
+  --accent-foreground: 0 0% 98%;
   /* Texto para acentos en modo oscuro */
 
   --destructive: 0 62.8% 30.6%;
@@ -169,37 +151,25 @@
   --destructive-foreground: 0 0% 100%;
   /* Texto blanco para botones destructivos en modo oscuro */
 
-  --border: 215 20% 22%;
+  --border: 142 20% 22%;
   /* Bordes de elementos en modo oscuro */
-  --input: 215 20% 22%;
+  --input: 142 20% 22%;
   /* Fondo de inputs en modo oscuro */
-  --ring: 211 48% 58%;
+  --ring: 142 71% 55%;
   /* Color de anillo de enfoque en modo oscuro */
 
-  --sidebar: 215 30% 12%;
+  --sidebar: 142 30% 12%;
   /* Fondo oscuro para sidebar */
-  --sidebar-foreground: 210 17% 98%;
+  --sidebar-foreground: 0 0% 98%;
   /* Texto claro para sidebar */
-  --sidebar-accent: 215 20% 20%;
+  --sidebar-accent: 142 20% 20%;
   /* Fondo de acento para sidebar */
-  --sidebar-accent-foreground: 210 17% 98%;
+  --sidebar-accent-foreground: 0 0% 98%;
   /* Texto de acento para sidebar */
-  --sidebar-border: 215 20% 20%;
+  --sidebar-border: 142 20% 20%;
   /* Borde de sidebar */
-  --sidebar-ring: 217 91% 60%;
+  --sidebar-ring: 142 71% 55%;
   /* Anillo de enfoque de sidebar */
-
-  /* Paleta dark coherente con el azul principal */
-  --primary: 211 48% 58%;
-  /* Azul principal más luminoso para contraste en dark */
-  --primary-foreground: 210 17% 98%;
-  --secondary: 215 40% 14%;
-  --ring: 211 48% 58%;
-
-  --sidebar: 215 72% 12%;
-  --sidebar-foreground: 210 17% 98%;
-  --sidebar-primary: 211 52% 60%;
-  --sidebar-primary-foreground: 210 17% 98%;
 }
 
 @layer base {
@@ -210,8 +180,8 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     background-image:
-      radial-gradient(circle at top left, hsl(211 43% 92% / 0.85), transparent 32%),
-      linear-gradient(180deg, hsl(210 33% 98%) 0%, hsl(210 33% 96%) 100%);
+      radial-gradient(circle at top left, hsl(142 71% 92% / 0.65), transparent 32%),
+      linear-gradient(180deg, hsl(0 0% 99%) 0%, hsl(0 0% 97%) 100%);
     background-attachment: fixed;
   }
 
@@ -273,5 +243,29 @@
       max-width: 1280px;
       /* Standard content width */
     }
+  }
+
+  .custom-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(142 35% 55%) hsl(0 0% 92%);
+  }
+
+  .custom-scroll::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+  }
+
+  .custom-scroll::-webkit-scrollbar-track {
+    background: hsl(0 0% 92%);
+    border-radius: 9999px;
+  }
+
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, hsl(142 55% 45%), hsl(142 35% 55%));
+    border-radius: 9999px;
+  }
+
+  .custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, hsl(142 60% 40%), hsl(142 40% 50%));
   }
 }

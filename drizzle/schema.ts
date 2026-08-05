@@ -32,6 +32,7 @@ export const negocioSistema = mysqlTable("negocio_sistema", {
   nombre: varchar("nombre", { length: 255 }).notNull().unique(),
   descripcion: text("descripcion"),
   responsable: varchar("responsable", { length: 255 }),
+  extraFields: text("extra_fields"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -45,6 +46,7 @@ export const aplicacionesSistema = mysqlTable("aplicaciones_sistema", {
   version: varchar("version", { length: 255 }),
   descripcion: text("descripcion"),
   responsable: varchar("responsable", { length: 255 }),
+  extraFields: text("extra_fields"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -59,6 +61,7 @@ export const infraestructuraServidor = mysqlTable("infraestructura_servidor", {
   sistemaOperativo: varchar("sistema_operativo", { length: 255 }),
   descripcion: text("descripcion"),
   responsable: varchar("responsable", { length: 255 }),
+  extraFields: text("extra_fields"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -73,6 +76,7 @@ export const informacionBd = mysqlTable("informacion_bd", {
   servidor: varchar("servidor", { length: 255 }),
   descripcion: text("descripcion"),
   responsable: varchar("responsable", { length: 255 }),
+  extraFields: text("extra_fields"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -87,6 +91,7 @@ export const infraRedBalanceo = mysqlTable("infra_red_balanceo", {
   ip: varchar("ip", { length: 255 }),
   descripcion: text("descripcion"),
   responsable: varchar("responsable", { length: 255 }),
+  extraFields: text("extra_fields"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -100,6 +105,7 @@ export const seguridadBd = mysqlTable("seguridad_bd", {
   tipo: varchar("tipo", { length: 255 }),
   descripcion: text("descripcion"),
   responsable: varchar("responsable", { length: 255 }),
+  extraFields: text("extra_fields"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

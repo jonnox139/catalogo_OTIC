@@ -43,9 +43,9 @@ const menuItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
   { icon: Building2, label: "Sistemas de Negocio", path: "/negocio-sistema" },
   { icon: Boxes, label: "Aplicaciones", path: "/aplicaciones" },
-  { icon: Server, label: "Servidores", path: "/servidores" },
+  { icon: Server, label: "INFRAESTRUCTURA", path: "/servidores" },
   { icon: Database, label: "Bases de Datos", path: "/bases-datos" },
-  { icon: Network, label: "Red y Balanceo", path: "/red-balanceo" },
+  { icon: Network, label: "RED", path: "/red-balanceo" },
   { icon: Shield, label: "Seguridad BD", path: "/seguridad-bd" },
   { icon: Users, label: "Usuarios", path: "/usuarios" },
   { icon: FileText, label: "Auditoría", path: "/auditoria" },
@@ -189,21 +189,21 @@ function DashboardLayoutContent({
       <div className="relative" ref={sidebarRef}>
         <Sidebar
           collapsible="icon"
-          className="border-r border-slate-200/80 bg-gradient-to-b from-white via-slate-50 to-sky-50 text-sidebar-foreground shadow-xl"
+          className="border-r border-gray-200 bg-gradient-to-b from-white via-gray-50 to-green-50/30 text-sidebar-foreground shadow-xl"
           disableTransition={isResizing}
         >
-          <SidebarHeader className="h-20 justify-center border-b border-slate-200/80 bg-white/80 text-sidebar-foreground backdrop-blur-sm">
+          <SidebarHeader className="h-20 justify-center border-b border-gray-200 bg-white/95 text-sidebar-foreground backdrop-blur-sm">
             <div className="flex items-center gap-3 px-4 transition-all w-full">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-600 shadow-lg shadow-sky-600/20">
-                  <Building2 className="h-6 w-6 text-white" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-green-600 to-green-700 shadow-lg shadow-green-600/20">
+                  <span className="text-white font-bold text-sm">M</span>
                 </div>
                 {!isCollapsed && (
                   <div className="flex flex-col min-w-0">
-                    <span className="truncate text-base font-semibold leading-tight tracking-tight text-slate-900">
-                      Catálogo OTIC
+                    <span className="truncate text-sm font-bold leading-tight tracking-tight text-gray-900">
+                      Inventario OTIC
                     </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-500">
+                    <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-gray-500">
                       MinAmbiente
                     </span>
                   </div>
@@ -222,13 +222,13 @@ function DashboardLayoutContent({
                       isActive={isActive}
                       onClick={() => setLocation(item.path)}
                       tooltip={item.label}
-                      className={`h-11 px-3 transition-all font-medium rounded-lg ${isActive
-                        ? "bg-sky-600 text-white shadow-md shadow-sky-600/20"
-                        : "text-slate-600 hover:bg-sky-50 hover:text-sky-900"
+                      className={`h-10 px-3 transition-all font-medium rounded-lg ${isActive
+                        ? "bg-green-600 text-white shadow-md shadow-green-600/20"
+                        : "text-gray-600 hover:bg-green-50 hover:text-green-900"
                         }`}
                     >
                       <item.icon
-                        className={`h-5 w-5 shrink-0 ${isActive ? "text-white" : "text-slate-500"}`}
+                        className={`h-5 w-5 shrink-0 ${isActive ? "text-white" : "text-gray-500"}`}
                       />
                       <span className="ml-3">{item.label}</span>
                     </SidebarMenuButton>
@@ -238,10 +238,10 @@ function DashboardLayoutContent({
             </SidebarMenu>
           </SidebarContent>
 
-          <SidebarFooter className="space-y-3 border-t border-slate-200/80 bg-white/80 p-3 backdrop-blur-sm">
+          <SidebarFooter className="space-y-3 border-t border-gray-200 bg-white/95 p-3 backdrop-blur-sm">
             <Button
               variant="outline"
-              className="w-full justify-start gap-2 border-slate-200 bg-white text-slate-700 transition-colors hover:border-sky-200 hover:bg-sky-50 hover:text-sky-900"
+              className="w-full justify-start gap-2 border-gray-200 bg-white text-gray-700 transition-colors hover:border-green-200 hover:bg-green-50 hover:text-green-900"
               onClick={() => setShowLocalAuth(true)}
             >
               <UserPlus className="h-4 w-4" />
@@ -250,23 +250,23 @@ function DashboardLayoutContent({
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:justify-center">
-                  <Avatar className="h-9 w-9 shrink-0 border border-sky-100 bg-sky-600 text-white">
-                    <AvatarFallback className="text-xs font-medium bg-sky-600 text-white">
+                <button className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-green-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:justify-center">
+                  <Avatar className="h-9 w-9 shrink-0 border border-green-100 bg-green-600 text-white">
+                    <AvatarFallback className="text-xs font-medium bg-green-600 text-white">
                       {user?.name?.charAt(0).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0 group-data-[collapsible=icon]:hidden">
-                    <p className="truncate text-sm font-medium leading-none text-slate-900">
+                    <p className="truncate text-sm font-medium leading-none text-gray-900">
                       {user?.name || "-"}
                     </p>
-                    <p className="mt-1.5 truncate text-xs text-slate-500">
+                    <p className="mt-1.5 truncate text-xs text-gray-500">
                       {user?.email || "-"}
                     </p>
                   </div>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent side="right" sideOffset={6} align="end" className="w-48 border-slate-200/80 bg-white text-card-foreground shadow-lg">
+              <DropdownMenuContent side="right" sideOffset={6} align="end" className="w-48 border-gray-200 bg-white text-card-foreground shadow-lg">
                 <DropdownMenuItem
                   onClick={logout}
                   className="cursor-pointer text-destructive focus:text-destructive"
@@ -289,11 +289,11 @@ function DashboardLayoutContent({
       </div>
 
       <SidebarInset className="bg-background">
-        <header className="flex h-20 items-center justify-between border-b border-slate-200/80 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 px-6 sticky top-0 z-40 shadow-sm">
+        <header className="flex h-20 items-center justify-between border-b border-gray-200 bg-gradient-to-r from-green-600 via-green-600 to-green-700 px-6 sticky top-0 z-40 shadow-md">
           <div className="flex items-center gap-4">
             <button
               onClick={toggleSidebar}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-white/85 transition-all hover:bg-white/15 hover:text-white focus:outline-none"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-white/90 transition-all hover:bg-white/15 hover:text-white focus:outline-none"
               aria-label="Toggle navigation"
             >
               <PanelLeft className="h-5 w-5" />
@@ -327,20 +327,20 @@ function DashboardLayoutContent({
                   <span className="max-w-[180px] truncate text-sm font-medium text-white/90">
                     {topbarUserLabel}
                   </span>
-                  <Avatar className="h-10 w-10 border border-white/60 bg-white/95 text-sky-700 shadow-sm shadow-black/5">
-                    <AvatarFallback className="bg-white/95 text-sm font-semibold text-sky-700">
+                  <Avatar className="h-10 w-10 border border-white/60 bg-white/95 text-green-700 shadow-sm shadow-black/5">
+                    <AvatarFallback className="bg-white/95 text-sm font-semibold text-green-700">
                       {(topbarUserLabel.charAt(0) || "U").toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" sideOffset={10} className="w-56 overflow-hidden rounded-xl border-slate-200/90 p-0 shadow-lg">
-                <DropdownMenuItem disabled className="bg-slate-50 px-4 py-3 text-slate-500 opacity-100 data-[disabled]:opacity-100">
+              <DropdownMenuContent align="end" sideOffset={10} className="w-56 overflow-hidden rounded-xl border-gray-200 p-0 shadow-lg">
+                <DropdownMenuItem disabled className="bg-gray-50 px-4 py-3 text-gray-500 opacity-100 data-[disabled]:opacity-100">
                   <UserCircle2 className="h-4 w-4" />
                   <span className="truncate">{topbarUserLabel}</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="my-0" />
-                <DropdownMenuItem className="px-4 py-3 text-slate-700 transition-colors focus:bg-slate-100 focus:text-slate-900 data-[highlighted]:bg-slate-100 data-[highlighted]:text-slate-900" onClick={() => setLocation("/usuarios")}>
+                <DropdownMenuItem className="px-4 py-3 text-gray-700 transition-colors focus:bg-gray-100 focus:text-gray-900 data-[highlighted]:bg-gray-100 data-[highlighted]:text-gray-900" onClick={() => setLocation("/usuarios")}>
                   <Settings className="h-4 w-4" />
                   <span>Configuración</span>
                 </DropdownMenuItem>

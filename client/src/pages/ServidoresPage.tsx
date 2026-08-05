@@ -15,7 +15,7 @@ export default function ServidoresPage() {
   return (
     <InventoryModule
       config={{
-        title: "Infraestructura de Servidores",
+        title: "INFRAESTRUCTURA",
         description:
           "Gestiona los servidores físicos y virtuales de tu infraestructura.",
         fields: [

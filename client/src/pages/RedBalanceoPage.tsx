@@ -15,7 +15,7 @@ export default function RedBalanceoPage() {
   return (
     <InventoryModule
       config={{
-        title: "Red y Balanceo",
+        title: "RED",
         description:
           "Gestiona los componentes de red y balanceadores de carga.",
         fields: [

@@ -1,24 +1,363 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import {
-  BarChart3,
-  Server,
-  Database,
-  Shield,
-  Network,
-  Boxes,
-  Building2,
-  Activity,
-  FileText,
-} from "lucide-react";
-import { formatDistanceToNow } from "date-fns";
-import { es } from "date-fns/locale";
+import { useState, useMemo, useEffect } from "react";
+import InventoryDataTable from "@/components/InventoryDataTable";
+
+type DashboardItem = Record<string, unknown> & { dominio: string };
+
+const DASHBOARD_PREFS_KEY = "otic.dashboard.prefs.v1";
+
+type DashboardPrefs = {
+  filterDominio: string;
+  searchTerm: string;
+  showAllColumns: boolean;
+};
+
+function readDashboardPrefs(): DashboardPrefs {
+  if (typeof window === "undefined") {
+    return { filterDominio: "TODOS", searchTerm: "", showAllColumns: false };
+  }
+
+  try {
+    const raw = localStorage.getItem(DASHBOARD_PREFS_KEY);
+    if (!raw) {
+      return { filterDominio: "TODOS", searchTerm: "", showAllColumns: false };
+    }
+
+    const parsed = JSON.parse(raw) as Partial<DashboardPrefs>;
+    return {
+      filterDominio: parsed.filterDominio || "TODOS",
+      searchTerm: parsed.searchTerm || "",
+      showAllColumns: Boolean(parsed.showAllColumns),
+    };
+  } catch {
+    return { filterDominio: "TODOS", searchTerm: "", showAllColumns: false };
+  }
+}
 
 export default function Dashboard() {
-  const { user } = useAuth();
-  const { data: stats, isLoading } = trpc.dashboard.getStats.useQuery();
+  const [filterDominio, setFilterDominio] = useState<string>(() => readDashboardPrefs().filterDominio);
+  const [searchTerm, setSearchTerm] = useState<string>(() => readDashboardPrefs().searchTerm);
+  const [showAllColumns, setShowAllColumns] = useState(() => readDashboardPrefs().showAllColumns);
+
+  // Queries para cada dominio
+  const negocioSistemaQuery = trpc.negocioSistema.list.useQuery();
+  const aplicacionesQuery = trpc.aplicacionesSistema.list.useQuery();
+  const servidoresQuery = trpc.infraestructuraServidor.list.useQuery();
+  const bdQuery = trpc.informacionBd.list.useQuery();
+  const redBalanceoQuery = trpc.infraRedBalanceo.list.useQuery();
+  const seguridadBdQuery = trpc.seguridadBd.list.useQuery();
+
+  const isLoading =
+    negocioSistemaQuery.isLoading ||
+    aplicacionesQuery.isLoading ||
+    servidoresQuery.isLoading ||
+    bdQuery.isLoading ||
+    redBalanceoQuery.isLoading ||
+    seguridadBdQuery.isLoading;
+
+  // Datos dummy con TODOS los campos
+  const dummyNegocioSistema = [
+    {
+      dominio: "NEGOCIO",
+      idRegistro: 1,
+      nombre: "Herramienta de Acción Climática",
+      version: "1.0",
+      sigla: "HAC",
+      fechaInicio: "2024-01-01",
+      descripcion: "Herramienta de Acción Climática",
+      categoria: "MISIONAL",
+      tipoProceso: "DESARROLLO INTERNO IN HOUSE",
+      dependencia: "DIRECCIÓN DEL CAMBIO CLIMÁTICO",
+      administradorFuncional: "VICKY GUERRERO",
+      administradorTecnico: "EDUARDO",
+      contactoSoporte: "N/A",
+      estado: "ACTIVO",
+      responsableFuncional: "CARLOS CENTENO",
+      licenciamiento: "PROPIEDAD DE LA ENTIDAD",
+      fechaDiligenciamiento: "03/06/2026",
+      createdAt: new Date("2024-01-15"),
+      updatedAt: new Date("2024-07-10"),
+    },
+  ];
+
+  const dummyAplicaciones = [
+    {
+      dominio: "APLICACIONES",
+      idRegistro: 1,
+      nombre: "Herramienta de Acción Climática",
+      version: "1.0",
+      lenguajeProgramacion: "ANGULAR",
+      tipoDesarrollo: "DESARROLLO INTERNO IN HOUSE",
+      descripcion: "Front End",
+      fabricante: "ITIM ENGINEERING SAS",
+      sistemasInteroperabilidad: "N/A",
+      integracionesExternas: "N/A",
+      urlProduccion: "HAC.MINAMBIENTE.GOV.CO",
+      urlDev: "N/A",
+      urlPruebas: "TEST-HAC.MINAMBIENTE.GOV.CO",
+      urlDocumentacionTecnica: "N/A",
+      tipoLicenciamiento: "SOFTWARE CODIGO ABIERTO",
+      estadoLicenciamiento: "N/A",
+      vencimientoLicencia: "SIN SOPORTE",
+      proveedor: "N/A",
+      vencimientoSoporte: "SIN SOPORTE",
+      estado: "ACTIVO",
+      createdAt: new Date("2024-01-10"),
+      updatedAt: new Date("2024-07-08"),
+    },
+  ];
+
+  const dummyServidores = [
+    {
+      dominio: "INFRAESTRUCTURA",
+      idRegistro: 1,
+      nombre: "prod_containers_01-ec2_back",
+      ipPublica: "3.81.165.87",
+      ipPrivada: "10.0.1.173",
+      ipv6Publica: "N/A",
+      ipv6Privada: "N/A",
+      sistemaOperativo: "LINUX",
+      almacenamiento: "250 GB",
+      tipoInstancia: "EC2",
+      puerto: "2727",
+      proveedorCloud: "AWS",
+      region: "us-east-1",
+      regionDr: "N/A",
+      ambiente: "PRODUCCIÓN",
+      dbms: "DOCKER",
+      balanceador: "prod-alb1",
+      monitoreo: "SI",
+      sitioAccesible: "SI",
+      sitioConActividad: "SI",
+      herramientasMonitoreo: "N/A",
+      certificadoSSL: "N/A",
+      tipoCertificado: "N/A",
+      dominioCertificado: "N/A",
+      vencimientoCertificado: "N/A",
+      estado: "ACTIVO",
+      createdAt: new Date("2024-01-05"),
+      updatedAt: new Date("2024-07-09"),
+    },
+  ];
+
+  const dummyBd = [
+    {
+      dominio: "BASES DE DATOS",
+      idRegistro: 1,
+      nombre: "prod-mysql56-rds",
+      tipo: "MySQL",
+      version: "5.7.44-rds",
+      servidor: "prod-mysql56-rds.cky4coq9vo4z.us-east-1.rds.amazonaws.com",
+      puerto: "3306",
+      cantidadTablas: 36,
+      cantidadVariables: 625,
+      cantidadRegistros: 1975,
+      tamanioCurrent: "10,7 GB",
+      crecimientoMensual: "10%",
+      entidadInformacion: "MINAMBIENTE",
+      clasificaciones: "N/A",
+      dataLineage: "N/A",
+      herramientaEtl: "N/A",
+      slaDisponibilidad: "N/A",
+      ambiente: "PRODUCCIÓN",
+      proveedorCloud: "AWS",
+      region: "us-east-1",
+      estado: "ACTIVO",
+      createdAt: new Date("2024-01-12"),
+      updatedAt: new Date("2024-07-11"),
+    },
+  ];
+
+  // Consolidar todos los datos
+  const allData = [
+    ...((negocioSistemaQuery.data as any[])?.map(d => ({ ...d, dominio: "NEGOCIO" })) || dummyNegocioSistema),
+    ...((aplicacionesQuery.data as any[])?.map(d => ({ ...d, dominio: "APLICACIONES" })) || dummyAplicaciones),
+    ...((servidoresQuery.data as any[])?.map(d => ({ ...d, dominio: "INFRAESTRUCTURA" })) || dummyServidores),
+    ...((bdQuery.data as any[])?.map(d => ({ ...d, dominio: "BASES DE DATOS" })) || dummyBd),
+    ...((redBalanceoQuery.data as any[])?.map(d => ({ ...d, dominio: "RED" })) || []),
+    ...((seguridadBdQuery.data as any[])?.map(d => ({ ...d, dominio: "SEGURIDAD BD" })) || []),
+  ] as DashboardItem[];
+
+  // Filtrar datos
+  const filteredData = useMemo(() => {
+    let result = allData;
+
+    // Filtro por dominio
+    if (filterDominio !== "TODOS") {
+      result = result.filter(item => item.dominio === filterDominio);
+    }
+
+    // Filtro por búsqueda
+    if (searchTerm) {
+      const term = searchTerm.toLowerCase();
+      result = result.filter(item =>
+        Object.values(item).some(value => String(value ?? "").toLowerCase().includes(term))
+      );
+    }
+
+    return result;
+  }, [allData, filterDominio, searchTerm]);
+
+  const getDominioColor = (dominio: string) => {
+    const colorMap: { [key: string]: string } = {
+      "NEGOCIO": "#1F4E79",
+      "BASES DE DATOS": "#375623",
+      "APLICACIONES": "#7B2C2C",
+      "INFRAESTRUCTURA": "#7F4F24",
+    };
+    return colorMap[dominio] || "#666666";
+  };
+
+  const dominios = useMemo(() => {
+    const unique = new Set(allData.map(item => String(item.dominio || "SIN DOMINIO")));
+    return ["TODOS", ...Array.from(unique)];
+  }, [allData]);
+
+  const domainCounts = useMemo(() => {
+    const counts: Record<string, number> = { TODOS: allData.length };
+    allData.forEach((item) => {
+      const domain = String(item.dominio || "SIN DOMINIO");
+      counts[domain] = (counts[domain] || 0) + 1;
+    });
+    return counts;
+  }, [allData]);
+
+  const formatColumnLabel = (key: string) =>
+    fixMojibake(
+      key
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .replace(/[_-]+/g, " ")
+      .trim()
+      .toUpperCase()
+    )
+      .replace(/\bVERSIN\b/g, "VERSIÓN")
+      .replace(/\bDESCRIPCIN\b/g, "DESCRIPCIÓN")
+      .replace(/\bPRODUCCIN\b/g, "PRODUCCIÓN")
+      .replace(/\bINFORMACIN\b/g, "INFORMACIÓN");
+
+  function fixMojibake(text: string): string {
+    return text
+      .replace(/Ã¡/g, "á")
+      .replace(/Ã©/g, "é")
+      .replace(/Ã­/g, "í")
+      .replace(/Ã³/g, "ó")
+      .replace(/Ãº/g, "ú")
+      .replace(/Ã/g, "Á")
+      .replace(/Ã‰/g, "É")
+      .replace(/Ã/g, "Í")
+      .replace(/Ã“/g, "Ó")
+      .replace(/Ãš/g, "Ú")
+      .replace(/Ã±/g, "ñ")
+      .replace(/Ã‘/g, "Ñ");
+  }
+
+  const visibleColumns = useMemo(() => {
+    const keys = new Set<string>();
+    allData.forEach(item => {
+      Object.keys(item).forEach(key => keys.add(key));
+    });
+
+    const priority = ["dominio", "id", "idRegistro", "nombre", "descripcion", "estado", "createdAt", "updatedAt"];
+    const orderedKeys = [
+      ...priority.filter(key => keys.has(key)),
+      ...Array.from(keys).filter(key => !priority.includes(key)).sort((a, b) => a.localeCompare(b)),
+    ];
+
+    return orderedKeys.reduce((acc, key) => {
+      acc[key] = formatColumnLabel(key);
+      return acc;
+    }, {} as Record<string, string>);
+  }, [allData]);
+
+  const allColumnKeys = useMemo(
+    () => Object.keys(visibleColumns).filter((key) => key !== "dominio"),
+    [visibleColumns]
+  );
+
+  const defaultColumnPriority = [
+    "id",
+    "idRegistro",
+    "nombre",
+    "estado",
+    "responsable",
+    "descripcion",
+    "createdAt",
+    "updatedAt",
+  ];
+
+  const selectedColumnKeys = useMemo(() => {
+    if (showAllColumns) return allColumnKeys;
+
+    const priority = defaultColumnPriority.filter((key) => allColumnKeys.includes(key));
+    const rest = allColumnKeys.filter((key) => !priority.includes(key));
+    return [...priority, ...rest.slice(0, 8)];
+  }, [allColumnKeys, showAllColumns]);
+
+  const formatCellValue = (value: unknown) => {
+    if (value === null || value === undefined || value === "") return "-";
+    if (value instanceof Date) return value.toLocaleString("es-CO");
+    if (typeof value === "object") return JSON.stringify(value);
+    return String(value);
+  };
+
+  const escapeCsv = (value: unknown) => {
+    const text = formatCellValue(value);
+    if (/[",\n]/.test(text)) {
+      return `"${text.replace(/"/g, '""')}"`;
+    }
+    return text;
+  };
+
+  const exportFilteredDataToCsv = () => {
+    const columns = selectedColumnKeys;
+    const header = columns.map((key) => visibleColumns[key] || key).join(",");
+    const rows = filteredData.map((item) =>
+      columns.map((key) => escapeCsv(item[key])).join(",")
+    );
+
+    const csv = [header, ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const date = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `dashboard_otic_${date}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const groupedData = useMemo(() => {
+    const groups = new Map<string, DashboardItem[]>();
+    filteredData.forEach((item) => {
+      const domain = String(item.dominio || "SIN DOMINIO");
+      const current = groups.get(domain) ?? [];
+      current.push(item);
+      groups.set(domain, current);
+    });
+
+    const order = dominios.filter((d) => d !== "TODOS");
+    return Array.from(groups.entries()).sort((a, b) => {
+      const aIndex = order.indexOf(a[0]);
+      const bIndex = order.indexOf(b[0]);
+      if (aIndex === -1 && bIndex === -1) return a[0].localeCompare(b[0]);
+      if (aIndex === -1) return 1;
+      if (bIndex === -1) return -1;
+      return aIndex - bIndex;
+    });
+  }, [filteredData, dominios]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const prefs: DashboardPrefs = {
+      filterDominio,
+      searchTerm,
+      showAllColumns,
+    };
+
+    localStorage.setItem(DASHBOARD_PREFS_KEY, JSON.stringify(prefs));
+  }, [filterDominio, searchTerm, showAllColumns]);
 
   if (isLoading) {
     return (
@@ -28,224 +367,109 @@ export default function Dashboard() {
     );
   }
 
-  const modules = [
-    {
-      title: "Sistemas de Negocio",
-      count: stats?.negocioSistema || 0,
-      icon: Building2,
-      color: "text-sky-700 bg-sky-50 border-sky-200",
-      description: "Gestión de plataformas core",
-    },
-    {
-      title: "Aplicaciones",
-      count: stats?.aplicacionesSistema || 0,
-      icon: Boxes,
-      color: "text-cyan-700 bg-cyan-50 border-cyan-200",
-      description: "Inventario de software y apps",
-    },
-    {
-      title: "Servidores",
-      count: stats?.infraestructuraServidor || 0,
-      icon: Server,
-      color: "text-indigo-700 bg-indigo-50 border-indigo-200",
-      description: "Infraestructura física y virtual",
-    },
-    {
-      title: "Bases de Datos",
-      count: stats?.informacionBd || 0,
-      icon: Database,
-      color: "text-blue-700 bg-blue-50 border-blue-200",
-      description: "Motores e instancias de datos",
-    },
-    {
-      title: "Red y Balanceo",
-      count: stats?.infraRedBalanceo || 0,
-      icon: Network,
-      color: "text-teal-700 bg-teal-50 border-teal-200",
-      description: "Topología y conectividad",
-    },
-    {
-      title: "Seguridad BD",
-      count: stats?.seguridadBd || 0,
-      icon: Shield,
-      color: "text-slate-700 bg-slate-100 border-slate-200",
-      description: "Políticas y control de acceso",
-    },
-  ];
-
   return (
-    <div className="space-y-10">
-      {/* Encabezado de Bienvenida */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-700 via-blue-700 to-indigo-700 p-8 text-white shadow-2xl shadow-sky-900/20 ring-1 ring-white/10">
-        <div className="relative z-10">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            Inventario, Minambiente
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg font-normal text-white/78">
-            Bienvenido al Catálogo OTIC de MinAmbiente. Aquí tienes una visión general del estado actual de tu inventario tecnológico.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md shadow-sm">
-              <div className="text-sm font-semibold uppercase tracking-wider text-white/65">Total Registros</div>
-              <div className="text-3xl font-bold mt-1">
-                {(stats?.negocioSistema || 0) + (stats?.aplicacionesSistema || 0) + (stats?.infraestructuraServidor || 0) + (stats?.informacionBd || 0) + (stats?.infraRedBalanceo || 0) + (stats?.seguridadBd || 0)}
-              </div>
-            </div>
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md shadow-sm">
-              <div className="text-sm font-semibold uppercase tracking-wider text-white/65">Estado</div>
-              <div className="flex items-center gap-2 mt-1">
-                <div className="h-3 w-3 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xl font-bold">Operativo</span>
-              </div>
-            </div>
+    <div className="w-full py-8 px-4">
+      {/* Header */}
+      <div className="mb-6">
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Inventario Tecnológico OTIC</h1>
+        <p className="text-base md:text-lg text-gray-600">Visualiza, filtra y compara registros por dominio de forma rápida.</p>
+      </div>
+
+      {/* Resumen rápido */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div className="bg-white rounded-lg shadow p-4 border-l-4 border-green-600">
+          <p className="text-xs font-bold text-gray-500 uppercase">Registros visibles</p>
+          <p className="text-2xl font-extrabold text-gray-900">{filteredData.length}</p>
+        </div>
+        <div className="bg-white rounded-lg shadow p-4 border-l-4 border-slate-600">
+          <p className="text-xs font-bold text-gray-500 uppercase">Total registros</p>
+          <p className="text-2xl font-extrabold text-gray-900">{allData.length}</p>
+        </div>
+        <div className="bg-white rounded-lg shadow p-4 border-l-4 border-blue-600">
+          <p className="text-xs font-bold text-gray-500 uppercase">Columnas visibles</p>
+          <p className="text-2xl font-extrabold text-gray-900">{selectedColumnKeys.length}</p>
+        </div>
+      </div>
+
+      {/* Filtros */}
+      <div className="bg-white rounded-lg shadow p-6 mb-6">
+        <div className="mb-4">
+          <p className="block text-sm font-bold text-gray-700 mb-2">Filtrar por dominio</p>
+          <div className="flex flex-wrap gap-2">
+            {dominios.map((dominio) => {
+              const isActive = filterDominio === dominio;
+              return (
+                <button
+                  key={dominio}
+                  type="button"
+                  onClick={() => setFilterDominio(dominio)}
+                  className={`px-3 py-2 rounded-full text-xs font-bold border transition ${
+                    isActive
+                      ? "bg-green-600 text-white border-green-600"
+                      : "bg-white text-gray-700 border-gray-300 hover:border-green-600"
+                  }`}
+                >
+                  {dominio} ({domainCounts[dominio] || 0})
+                </button>
+              );
+            })}
           </div>
         </div>
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl" />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-sm font-bold text-gray-700 mb-2">Buscar en todos los campos</label>
+            <input
+              type="text"
+              placeholder="Ej: servidor, IP, responsable, versión..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600"
+            />
+          </div>
+          <div className="flex items-end">
+            <button
+              type="button"
+              onClick={() => setShowAllColumns((prev) => !prev)}
+              className="w-full px-4 py-2 rounded-lg border border-gray-300 font-bold text-sm text-gray-700 hover:border-green-600"
+            >
+              {showAllColumns ? "Mostrar columnas clave" : "Mostrar todas las columnas"}
+            </button>
+          </div>
+          <div className="flex items-end">
+            <button
+              type="button"
+              onClick={exportFilteredDataToCsv}
+              className="w-full px-4 py-2 rounded-lg border border-blue-300 bg-blue-50 font-bold text-sm text-blue-700 hover:bg-blue-100"
+            >
+              Exportar CSV (filtrado)
+            </button>
+          </div>
+        </div>
+        <div className="mt-4 text-sm text-gray-600">
+          Mostrando <span className="font-bold text-green-600">{filteredData.length}</span> de <span className="font-bold">{allData.length}</span> registros y <span className="font-bold">{selectedColumnKeys.length}</span> de <span className="font-bold">{allColumnKeys.length}</span> columnas.
+        </div>
       </div>
 
-      {/* Grid de módulos */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {modules.map((module) => {
-          const Icon = module.icon;
-          return (
-            <Card key={module.title} className="group relative overflow-hidden border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <div className={`absolute top-0 left-0 w-1 h-full bg-current ${module.color.split(' ')[0]}`} />
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <div className="space-y-1">
-                  <CardTitle className="text-base font-semibold text-foreground transition-colors group-hover:text-primary">
-                    {module.title}
-                  </CardTitle>
-                  <p className="text-xs font-medium text-muted-foreground">
-                    {module.description}
-                  </p>
-                </div>
-                <div className={`p-3 rounded-2xl border ${module.color} transition-transform group-hover:scale-110 duration-300`}>
-                  <Icon className="h-6 w-6" />
-                </div>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <div className="flex items-baseline gap-2">
-                  <div className="text-4xl font-semibold tracking-tight text-slate-900">{module.count}</div>
-                  <div className="text-sm font-bold uppercase tracking-widest text-muted-foreground/60">Activos</div>
-                </div>
-                <div className="mt-6 flex items-center justify-between">
-                  <div className="h-1.5 flex-1 bg-secondary rounded-full overflow-hidden mr-4">
-                    <div
-                      className={`h-full bg-current transition-all duration-1000 ${module.color.split(' ')[0]}`}
-                      style={{ width: `${Math.min((module.count / 50) * 100, 100)}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-bold text-muted-foreground">
-                    {Math.min(Math.round((module.count / 50) * 100), 100)}%
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
+      {/* Tablas separadas por dominio */}
+      <div className="space-y-6">
+        {groupedData.map(([domain, records]) => (
+          <InventoryDataTable
+            key={domain}
+            domain={domain}
+            records={records}
+            columnKeys={selectedColumnKeys}
+            columnLabels={visibleColumns}
+            domainColor={getDominioColor(domain)}
+          />
+        ))}
       </div>
 
-      {/* Actividad reciente y Resumen */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 overflow-hidden border border-slate-200/80 bg-white shadow-sm">
-          <CardHeader className="border-b bg-slate-50/50 px-8 py-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-primary/10 rounded-xl">
-                  <Activity className="h-5 w-5 text-primary" />
-                </div>
-                <CardTitle className="text-xl font-semibold">Actividad Reciente</CardTitle>
-              </div>
-              <button className="text-sm font-semibold text-primary hover:underline">Ver todo</button>
-            </div>
-          </CardHeader>
-          <CardContent className="p-0">
-            {stats?.recentAudits && stats.recentAudits.length > 0 ? (
-              <div className="divide-y divide-slate-100">
-                {stats.recentAudits.map((audit) => (
-                  <div
-                    key={audit.id}
-                    className="flex items-center justify-between px-8 py-6 hover:bg-slate-50/50 transition-colors group"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-white transition-colors border border-transparent group-hover:border-slate-200">
-                        <FileText className="h-5 w-5 text-slate-500" />
-                      </div>
-                      <div className="space-y-1">
-                        <p className="text-sm font-bold text-foreground">
-                          {audit.action} en <span className="text-primary">{audit.tableName}</span>
-                        </p>
-                        <p className="text-xs text-muted-foreground font-medium">
-                          Registro ID: <span className="font-mono">{audit.recordId}</span>
-                        </p>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-xs font-bold text-foreground">
-                        {formatDistanceToNow(new Date(audit.timestamp), {
-                          addSuffix: true,
-                          locale: es,
-                        })}
-                      </p>
-                      <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold mt-1">
-                        Hace un momento
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="h-16 w-16 rounded-full bg-slate-50 flex items-center justify-center mb-4">
-                  <Activity className="h-8 w-8 text-slate-300" />
-                </div>
-                <p className="text-slate-500 font-medium">No hay actividad reciente registrada</p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card className="relative overflow-hidden border border-slate-200/80 bg-gradient-to-br from-sky-700 via-blue-700 to-indigo-700 text-white shadow-sm">
-          <CardHeader className="pb-2 relative z-10">
-            <CardTitle className="text-xl font-semibold">Estado del Sistema</CardTitle>
-          </CardHeader>
-          <CardContent className="relative z-10">
-            <div className="space-y-6 mt-4">
-              <div className="flex items-center justify-between p-4 bg-white/10 rounded-2xl border border-white/10">
-                <div className="flex items-center gap-3">
-                  <div className="h-2 w-2 rounded-full bg-emerald-400" />
-                  <span className="text-sm font-bold">Base de Datos</span>
-                </div>
-                <span className="text-xs font-black uppercase">Online</span>
-              </div>
-              <div className="flex items-center justify-between p-4 bg-white/10 rounded-2xl border border-white/10">
-                <div className="flex items-center gap-3">
-                  <div className="h-2 w-2 rounded-full bg-emerald-400" />
-                  <span className="text-sm font-bold">Servidor API</span>
-                </div>
-                <span className="text-xs font-black uppercase">Online</span>
-              </div>
-              <div className="flex items-center justify-between p-4 bg-white/10 rounded-2xl border border-white/10">
-                <div className="flex items-center gap-3">
-                  <div className="h-2 w-2 rounded-full bg-emerald-400" />
-                  <span className="text-sm font-bold">Almacenamiento</span>
-                </div>
-                <span className="text-xs font-black uppercase">92% Libre</span>
-              </div>
-            </div>
-
-            <div className="mt-10 rounded-3xl bg-white p-6 text-primary shadow-xl">
-              <p className="text-xs font-black uppercase tracking-widest opacity-60">Próximo Backup</p>
-              <p className="text-2xl font-black mt-1">Hoy, 23:00</p>
-              <button className="mt-6 w-full rounded-2xl bg-primary py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-colors hover:bg-blue-800">
-                Ejecutar Ahora
-              </button>
-            </div>
-          </CardContent>
-          <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-white/5" />
-        </Card>
-      </div>
+      {filteredData.length === 0 && (
+        <div className="bg-white rounded-lg shadow p-8 text-center text-gray-600">
+          No se encontraron registros con los filtros aplicados.
+        </div>
+      )}
     </div>
   );
 }

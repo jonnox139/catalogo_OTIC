@@ -190,7 +190,7 @@ export default function InventoryModule({
         {canEdit && (
           <Button
             onClick={() => handleOpenDialog()}
-            className="h-14 px-8 rounded-2xl bg-primary hover:bg-blue-700 text-white font-bold shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] active:scale-[0.98] gap-3"
+            className="h-14 px-8 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold shadow-xl shadow-green-600/20 transition-all hover:scale-[1.02] active:scale-[0.98] gap-3"
             disabled={isLoading}
           >
             <Plus className="h-5 w-5" />
@@ -408,7 +408,7 @@ export default function InventoryModule({
               <Button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="h-14 px-10 rounded-2xl bg-primary hover:bg-blue-700 font-black shadow-xl shadow-primary/20 flex-1 sm:flex-none"
+                className="h-14 px-10 rounded-2xl bg-green-600 hover:bg-green-700 font-black shadow-xl shadow-green-600/20 flex-1 sm:flex-none"
               >
                 {isSubmitting ? <Spinner className="h-5 w-5 mr-2" /> : null}
                 {editingId ? "Guardar Cambios" : "Confirmar Registro"}

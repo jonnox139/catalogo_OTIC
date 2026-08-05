@@ -13,7 +13,7 @@
 - [x] Crear procedimientos tRPC para módulo de Aplicaciones (CRUD)
 - [x] Crear procedimientos tRPC para módulo de Infraestructura de Servidores (CRUD)
 - [x] Crear procedimientos tRPC para módulo de Información de BD (CRUD)
-- [x] Crear procedimientos tRPC para módulo de Red y Balanceo (CRUD)
+- [x] Crear procedimientos tRPC para módulo de RED (CRUD)
 - [x] Crear procedimientos tRPC para módulo de Seguridad de BD (CRUD)
 - [x] Implementar auditoría automática en todas las operaciones CRUD
 - [x] Crear procedimientos tRPC para gestión de usuarios (crear, editar, desactivar, asignar roles)
@@ -29,7 +29,7 @@
 - [x] Crear módulo de Aplicaciones (listado y formulario)
 - [x] Crear módulo de Infraestructura de Servidores (listado y formulario)
 - [x] Crear módulo de Información de BD (listado y formulario)
-- [x] Crear módulo de Red y Balanceo (listado y formulario)
+- [x] Crear módulo de RED (listado y formulario)
 - [x] Crear módulo de Seguridad de BD (listado y formulario)
 - [x] Crear panel de administración de usuarios
 - [x] Crear panel de consulta de auditoría con filtros

@@ -10,7 +10,7 @@ Este proyecto es una aplicación web moderna diseñada para la **Oficina de Tecn
   - Aplicaciones y Software.
   - Infraestructura de Servidores.
   - Información de Bases de Datos.
-  - Red y Balanceo de Carga.
+  - RED.
   - Seguridad de Bases de Datos.
 - **Auditoría Avanzada:** Registro detallado de cada cambio realizado en el sistema, permitiendo la trazabilidad completa (quién, qué y cuándo).
 - **Interfaz de Usuario Moderna:** Basada en el lenguaje visual de MinAmbiente, utilizando React, Tailwind CSS y componentes de Shadcn/ui.
@@ -32,18 +32,21 @@ Este proyecto es una aplicación web moderna diseñada para la **Oficina de Tecn
 ## ⚙️ Configuración e Instalación
 
 1. **Clonar el repositorio:**
+
    ```bash
    git clone <url-del-repositorio>
    cd otic-inventory
    ```
 
 2. **Instalar dependencias:**
+
    ```bash
    pnpm install
    ```
 
 3. **Configurar variables de entorno:**
    Renombra el archivo `.env.example` a `.env` y completa la información:
+
    ```env
    DATABASE_URL=mysql://usuario:password@localhost:3306/catalogo_otic
    JWT_SECRET=tu_secreto_para_cookies
@@ -52,6 +55,7 @@ Este proyecto es una aplicación web moderna diseñada para la **Oficina de Tecn
 
 4. **Preparar la base de datos:**
    Ejecuta las migraciones para crear las tablas necesarias:
+
    ```bash
    pnpm db:push
    ```
